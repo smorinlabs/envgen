@@ -1,6 +1,6 @@
 # 0018: Migrate CI and release workflows to Blacksmith runners
 Date: 2026-07-09
-Status: Accepted
+Status: Superseded by [ADR-0020](0020-migrate-ci-release-workflows-back-to-github-runners.md)
 
 ## Context
 

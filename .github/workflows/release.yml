@@ -18,7 +18,7 @@ concurrency:
 jobs:
   meta:
     name: Resolve tag + validate
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
@@ -58,15 +58,15 @@ jobs:
       fail-fast: false
       # `os` stays the identity key: it names the check (`Verify (ubuntu-24.04)`)
       # and gates the per-platform `if: matrix.os == ...` steps below. `runner`
-      # selects the machine. Keeping them separate means the runner can move to
-      # Blacksmith without rewriting every conditional. See ADR-0019.
+      # selects the machine. Keeping them separate avoids rewriting step
+      # conditionals if runner labels change later. See ADR-0020.
       matrix:
         include:
           - os: ubuntu-24.04
-            runner: blacksmith-4vcpu-ubuntu-2404
+            runner: ubuntu-24.04
             shared-key: linux-stable-1.91
           - os: macos-latest
-            runner: blacksmith-6vcpu-macos-latest
+            runner: macos-latest
             shared-key: macos-stable-1.91
     runs-on: ${{ matrix.runner }}
     permissions:
@@ -155,7 +155,7 @@ jobs:
   publish-crates:
     name: Publish to crates.io
     needs: [meta, verify]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     environment: crates-io
     permissions:
       contents: read
@@ -193,7 +193,7 @@ jobs:
   github-release:
     name: Create GitHub Release
     needs: [meta, verify]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -224,7 +224,7 @@ jobs:
   dispatch-homebrew-tap-pr:
     name: Dispatch Homebrew Tap PR workflow
     needs: [meta, github-release]
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     continue-on-error: true
     permissions:
       actions: write
@@ -277,20 +277,18 @@ jobs:
     needs: [meta, github-release]
     strategy:
       fail-fast: false
-      # Same `os` / `runner` split as the verify matrix above (ADR-0019).
-      # `windows-2025` rather than `windows-latest`: Blacksmith publishes no
-      # `-windows-latest` alias, only versioned Windows images, so the identity
-      # key is pinned to match the runner instead of claiming to track latest.
+      # Same `os` / `runner` split as the verify matrix above (ADR-0020).
+      # `windows-2025` is pinned to match the tested Windows image explicitly.
       matrix:
         include:
           - os: ubuntu-24.04
-            runner: blacksmith-4vcpu-ubuntu-2404
+            runner: ubuntu-24.04
             shared-key: linux-stable-1.91-release
           - os: macos-latest
-            runner: blacksmith-6vcpu-macos-latest
+            runner: macos-latest
             shared-key: macos-stable-1.91-release
           - os: windows-2025
-            runner: blacksmith-4vcpu-windows-2025
+            runner: windows-2025
             shared-key: windows-stable-1.91-release
     runs-on: ${{ matrix.runner }}
     permissions:
@@ -346,7 +344,7 @@ jobs:
   homebrew-core:
     name: Open homebrew-core bump PR
     needs: [meta, verify, publish-crates]
-    runs-on: blacksmith-6vcpu-macos-latest
+    runs-on: macos-latest
     permissions:
       contents: read
     env:
