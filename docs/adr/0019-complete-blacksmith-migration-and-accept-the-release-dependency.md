@@ -1,6 +1,6 @@
 # 0019: Complete the Blacksmith migration and accept the release dependency
 Date: 2026-08-16
-Status: Accepted
+Status: Superseded by [ADR-0020](0020-migrate-ci-release-workflows-back-to-github-runners.md)
 
 Extends ADR-0018, which migrated CI and part of the release workflow to
 Blacksmith runners. ADR-0018 remains in force; this record moves the remaining
