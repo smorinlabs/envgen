@@ -38,7 +38,11 @@ verify-commits:
         echo "[verify-commits] origin/main not found; skipping."
         exit 0
     fi
-    ahead="$(git rev-list --count "origin/main..HEAD" 2>/dev/null || echo 0)"
+    if ! git rev-parse --verify -q HEAD >/dev/null; then
+        echo "[verify-commits] HEAD has no commits; skipping."
+        exit 0
+    fi
+    ahead="$(git rev-list --count "origin/main..HEAD")"
     if [ "$ahead" -eq 0 ]; then
         echo "[verify-commits] No commits ahead of origin/main; skipping."
         exit 0
