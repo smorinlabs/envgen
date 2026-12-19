@@ -72,11 +72,14 @@ jobs:
         with:
           tool: biome@2.3.11,cargo-nextest
 
+      - name: Setup just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+
       - name: Install core check tooling
         run: make install-tools-core
 
       - name: Run core checks
-        run: make check-core
+        run: just check-core
 
   rust-macos:
     name: Rust Checks (macOS)
@@ -97,13 +100,16 @@ jobs:
           shared-key: macos-stable-1.91
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Setup just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+
       - name: Pre-install cargo-nextest
         uses: taiki-e/install-action@481c34c1cf3a84c68b5e46f4eccfc82af798415a # v2
         with:
           tool: cargo-nextest
 
       - name: Run Rust checks
-        run: make check-rust
+        run: just check-rust
 
   msrv:
     name: MSRV Checks
@@ -130,6 +136,9 @@ jobs:
           cache-all-crates: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Setup just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+
       # Pre-install cargo-msrv as a binary; replaces `make install-tools-msrv`
       # (which would `cargo install` from source). check-msrv validates the
       # binary is on PATH via check-tools-msrv. Keep version in sync with the
@@ -140,7 +149,7 @@ jobs:
           tool: cargo-msrv@0.19.3
 
       - name: Run MSRV checks
-        run: make check-msrv
+        run: just check-msrv
 
   security:
     name: Security Checks
@@ -160,6 +169,9 @@ jobs:
           shared-key: linux-stable-1.91
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Setup just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+
       # Pre-install security tools as binaries; replaces
       # `make install-tools-security`. check-security validates binaries are on
       # PATH via check-tools-security. Versions kept in sync with the
@@ -171,4 +183,4 @@ jobs:
           tool: cargo-audit@0.22.1,cargo-machete@0.9.2,typos@1.32.0
 
       - name: Run security checks
-        run: make check-security
+        run: just check-security
