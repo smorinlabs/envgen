@@ -39,6 +39,13 @@ build: ## Build the project in release mode
 dev: ## Build the project in debug mode
 	cargo build
 
+.PHONY: clean
+clean: ## Remove envgen's own build output; compiled third-party packages stay
+	cargo clean -p envgen
+	cargo clean -p envgen --release
+	cargo clean -p envgen --profile debugging
+	cargo clean -p envgen --profile profiling
+
 .PHONY: test
 test: ## Run all tests (uses cargo-nextest if available, else cargo test)
 	@if command -v cargo-nextest >/dev/null 2>&1; then \

@@ -29,6 +29,11 @@ check-msrv:
 check-security:
     make check-security
 
+# Remove envgen's own build output; compiled third-party packages stay
+[group('workflow')]
+clean:
+    make clean
+
 # Validate commit messages ahead of origin/main against Conventional Commits (matches conventional-commits.yml)
 [group('quality')]
 verify-commits:

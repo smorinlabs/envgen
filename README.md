@@ -349,6 +349,7 @@ Schema artifact release notes: `SCHEMA_CHANGELOG.md`
 make check
 make test
 make fmt
+make clean
 ```
 
 For release operations, bump behavior, and tagging workflow, use [`RELEASING.md`](RELEASING.md) as the source of truth.
