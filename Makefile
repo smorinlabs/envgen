@@ -24,7 +24,7 @@ RUST_TOOLCHAIN_PIN ?= 1.91.1
 HOMEBREW_TAP_SCRIPT := scripts/homebrew/tap_release.py
 HOMEBREW_SOURCE_REPO ?= smorinlabs/envgen
 HOMEBREW_TAP_REPO ?= smorinlabs/homebrew-tap
-HOMEBREW_TAP_REPO_DIR ?= /Users/stevemorin/c/homebrew-tap
+HOMEBREW_TAP_REPO_DIR ?= $(CURDIR)/../homebrew-tap
 HOMEBREW_TAP_FORMULA ?= Formula/envgen.rb
 HOMEBREW_SOURCE_JSON ?= $(CURDIR)/.homebrew/source-$(TAG).json
 TAP_REPO_DIR ?= $(HOMEBREW_TAP_REPO_DIR)
@@ -404,6 +404,10 @@ homebrew-sync-formula: ## Sync tap formula from source metadata (TAG=vX.Y.Z TAP_
 	fi
 	@if [ -z "$(TAP_REPO_DIR)" ]; then \
 		echo "ERROR: TAP_REPO_DIR is required"; \
+		exit 1; \
+	fi
+	@if [ ! -e "$(TAP_REPO_DIR)/.git" ]; then \
+		echo "ERROR: no $(HOMEBREW_TAP_REPO) checkout at $(TAP_REPO_DIR). Run: git clone https://github.com/$(HOMEBREW_TAP_REPO).git \"$(TAP_REPO_DIR)\""; \
 		exit 1; \
 	fi
 	python3 $(HOMEBREW_TAP_SCRIPT) sync-formula \

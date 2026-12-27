@@ -66,11 +66,11 @@ Schema artifact version is injected at compile time using `build.rs` and
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/Makefile`
-- `/Users/stevemorin/c/envgen/scripts/version_bump.py`
-- `/Users/stevemorin/c/envgen/SCHEMA_VERSION`
-- `/Users/stevemorin/c/envgen/SCHEMA_CHANGELOG.md`
-- `/Users/stevemorin/c/envgen/build.rs`
-- `/Users/stevemorin/c/envgen/src/schema/mod.rs`
-- `/Users/stevemorin/c/envgen/tests/test_schema.rs`
-- `/Users/stevemorin/c/envgen/RELEASING.md`
+- `Makefile`
+- `scripts/version_bump.py`
+- `SCHEMA_VERSION`
+- `SCHEMA_CHANGELOG.md`
+- `build.rs`
+- `src/schema/mod.rs`
+- `tests/test_schema.rs`
+- `RELEASING.md`

@@ -46,8 +46,8 @@ Adopt a two-repo Homebrew strategy:
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/.github/workflows/release.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/homebrew-tap-pr.yml`
-- `/Users/stevemorin/c/envgen/scripts/homebrew/tap_release.py`
-- `/Users/stevemorin/c/envgen/Makefile`
-- `/Users/stevemorin/c/envgen/RELEASING.md`
+- `.github/workflows/release.yml`
+- `.github/workflows/homebrew-tap-pr.yml`
+- `scripts/homebrew/tap_release.py`
+- `Makefile`
+- `RELEASING.md`

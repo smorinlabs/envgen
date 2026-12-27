@@ -42,7 +42,7 @@ Interactive UX is reserved for schema authoring flows (`init` and `add`), not va
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/src/main.rs`
-- `/Users/stevemorin/c/envgen/src/commands/pull.rs`
-- `/Users/stevemorin/c/envgen/prd.md`
-- `/Users/stevemorin/c/envgen/prd-interactive.md`
+- `src/main.rs`
+- `src/commands/pull.rs`
+- `prd.md`
+- `prd-interactive.md`

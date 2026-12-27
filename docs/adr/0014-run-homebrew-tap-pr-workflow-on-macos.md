@@ -42,5 +42,5 @@ Run the `update-tap` job in `.github/workflows/homebrew-tap-pr.yml` on
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/.github/workflows/homebrew-tap-pr.yml`
+- `.github/workflows/homebrew-tap-pr.yml`
 - `https://github.com/smorinlabs/envgen/actions/runs/22078918496`

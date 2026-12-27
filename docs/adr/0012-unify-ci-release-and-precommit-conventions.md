@@ -65,8 +65,8 @@ Concretely:
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/Makefile`
-- `/Users/stevemorin/c/envgen/.github/workflows/ci.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/release.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/publish-fallback.yml`
-- `/Users/stevemorin/c/envgen/.pre-commit-config.yaml`
+- `Makefile`
+- `.github/workflows/ci.yml`
+- `.github/workflows/release.yml`
+- `.github/workflows/publish-fallback.yml`
+- `.pre-commit-config.yaml`

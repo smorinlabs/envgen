@@ -14,7 +14,7 @@ sources:
 
 variables:
   OK_STATIC:
-    description: "A static variable that should still be writeable with override"
+    description: "A static variable that should still be writable with override"
     sensitive: false
     source: static
     values:

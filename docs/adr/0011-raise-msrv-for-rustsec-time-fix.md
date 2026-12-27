@@ -47,7 +47,7 @@ No `cargo-audit` advisory ignore is added. The vulnerability is remediated in de
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/Cargo.toml`
-- `/Users/stevemorin/c/envgen/Cargo.lock`
-- `/Users/stevemorin/c/envgen/.pre-commit-config.yaml`
+- `Cargo.toml`
+- `Cargo.lock`
+- `.pre-commit-config.yaml`
 - `https://rustsec.org/advisories/RUSTSEC-2026-0009.html`

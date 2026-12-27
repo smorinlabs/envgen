@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE_DIR = ROOT / ".homebrew"
 DEFAULT_SOURCE_REPO = "smorinlabs/envgen"
 DEFAULT_TAP_REPO = "smorinlabs/homebrew-tap"
-DEFAULT_TAP_REPO_DIR = Path("/Users/stevemorin/c/homebrew-tap")
+DEFAULT_TAP_REPO_DIR = ROOT.parent / "homebrew-tap"
 DEFAULT_TAP_FORMULA = "Formula/envgen.rb"
 DOWNLOAD_CHUNK_SIZE = 1024 * 1024
 TAG_PATTERN = re.compile(r"^v(\d+\.\d+\.\d+)(?:[.-].*)?$")
@@ -252,7 +253,7 @@ def render_next_step(
     pr_url: str | None = None,
 ) -> tuple[str, list[str]]:
     resolved_tag = tag or "vX.Y.Z"
-    resolved_repo_dir = str(tap_repo_dir or DEFAULT_TAP_REPO_DIR)
+    resolved_repo_dir = shlex.quote(str(tap_repo_dir or DEFAULT_TAP_REPO_DIR))
     resolved_formula = formula_path or DEFAULT_TAP_FORMULA
     resolved_tap_repo = tap_repo or DEFAULT_TAP_REPO
 
