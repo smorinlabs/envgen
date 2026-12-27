@@ -406,6 +406,10 @@ homebrew-sync-formula: ## Sync tap formula from source metadata (TAG=vX.Y.Z TAP_
 		echo "ERROR: TAP_REPO_DIR is required"; \
 		exit 1; \
 	fi
+	@if [ ! -e "$(TAP_REPO_DIR)/.git" ]; then \
+		echo "ERROR: no $(HOMEBREW_TAP_REPO) checkout at $(TAP_REPO_DIR). Run: git clone https://github.com/$(HOMEBREW_TAP_REPO).git \"$(TAP_REPO_DIR)\""; \
+		exit 1; \
+	fi
 	python3 $(HOMEBREW_TAP_SCRIPT) sync-formula \
 		--tag "$(TAG)" \
 		--formula-path "$(TAP_REPO_DIR)/$(HOMEBREW_TAP_FORMULA)" \

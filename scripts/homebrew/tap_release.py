@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -252,7 +253,7 @@ def render_next_step(
     pr_url: str | None = None,
 ) -> tuple[str, list[str]]:
     resolved_tag = tag or "vX.Y.Z"
-    resolved_repo_dir = str(tap_repo_dir or DEFAULT_TAP_REPO_DIR)
+    resolved_repo_dir = shlex.quote(str(tap_repo_dir or DEFAULT_TAP_REPO_DIR))
     resolved_formula = formula_path or DEFAULT_TAP_FORMULA
     resolved_tap_repo = tap_repo or DEFAULT_TAP_REPO
 
