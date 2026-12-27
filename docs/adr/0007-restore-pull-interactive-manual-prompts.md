@@ -40,8 +40,8 @@ This ADR supersedes ADR 0006.
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/src/main.rs`
-- `/Users/stevemorin/c/envgen/src/commands/pull.rs`
-- `/Users/stevemorin/c/envgen/tests/test_pull.rs`
-- `/Users/stevemorin/c/envgen/README.md`
-- `/Users/stevemorin/c/envgen/prd.md`
+- `src/main.rs`
+- `src/commands/pull.rs`
+- `tests/test_pull.rs`
+- `README.md`
+- `prd.md`

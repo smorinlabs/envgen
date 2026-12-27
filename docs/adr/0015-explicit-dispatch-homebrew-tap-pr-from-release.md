@@ -51,6 +51,6 @@ Implementation details:
 
 ## References/links
 
-- `/Users/stevemorin/c/envgen/.github/workflows/release.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/homebrew-tap-pr.yml`
-- `/Users/stevemorin/c/envgen/RELEASING.md`
+- `.github/workflows/release.yml`
+- `.github/workflows/homebrew-tap-pr.yml`
+- `RELEASING.md`

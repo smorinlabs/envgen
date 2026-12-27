@@ -289,12 +289,12 @@ Pushing `schema-v*.*.*` tags does not trigger crates.io publish.
    - e.g. `v1.0.0`
 2. Prepare source metadata:
    - `make homebrew-source TAG=v1.0.0`
-3. Sync formula in tap clone:
-   - `make homebrew-sync-formula TAG=v1.0.0 TAP_REPO_DIR=/Users/stevemorin/c/homebrew-tap`
+3. Sync formula in tap clone (`../homebrew-tap` by default; set `TAP_REPO_DIR` to an absolute path to use another):
+   - `make homebrew-sync-formula TAG=v1.0.0`
 4. Verify formula:
-   - `make homebrew-verify-formula TAG=v1.0.0 TAP_REPO_DIR=/Users/stevemorin/c/homebrew-tap`
+   - `make homebrew-verify-formula TAG=v1.0.0`
 5. Open/update tap PR:
-   - `make homebrew-open-tap-pr TAG=v1.0.0 TAP_REPO_DIR=/Users/stevemorin/c/homebrew-tap`
+   - `make homebrew-open-tap-pr TAG=v1.0.0`
 
 Automation equivalent:
 

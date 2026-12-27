@@ -59,8 +59,8 @@ a CI guard that fails if local cache/tool directories appear in packaged output.
 - https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-cloud-providers
 - https://docs.github.com/en/actions/reference/security/secure-use
 - https://doc.rust-lang.org/cargo/reference/manifest.html#the-exclude-and-include-fields
-- `/Users/stevemorin/c/envgen/.github/workflows/ci.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/release.yml`
-- `/Users/stevemorin/c/envgen/.github/workflows/publish-fallback.yml`
-- `/Users/stevemorin/c/envgen/Cargo.toml`
-- `/Users/stevemorin/c/envgen/RELEASING.md`
+- `.github/workflows/ci.yml`
+- `.github/workflows/release.yml`
+- `.github/workflows/publish-fallback.yml`
+- `Cargo.toml`
+- `RELEASING.md`
